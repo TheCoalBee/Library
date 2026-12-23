@@ -109,20 +109,17 @@ function deleteBook(book) {
 }
 
 // Add book button / event listener
-addBookBtn.addEventListener("click", () => {
-    // Clear input values from form
-    inputAuthor.value = "";
-    inputTitle.value = "";
-    inputPages.value = "";
-    inputRead.checked = false;
-    toggleFormDisplay();
-});
+addBookBtn.addEventListener("click", toggleFormDisplay);
 
 // Toggle form display on/off
 function toggleFormDisplay() {
     if (form.style.display == "block") {
         form.style.display = "none";
     } else {
+        inputAuthor.value = "";
+        inputTitle.value = "";
+        inputPages.value = "";
+        inputRead.checked = false;
         form.style.display = "block";
         inputTitle.focus();
     }
@@ -139,3 +136,12 @@ function toggleRead(button, book) {
         book.read = true;
     }
 }
+
+inputTitle.addEventListener('input', (event) => {
+    if (!inputTitle.validity.valueMissing) {
+        inputTitle.classList.remove('invalid');
+        console.log(inputTitle.value);
+    } else {
+        inputTitle.classList.add('invalid');
+    }
+})

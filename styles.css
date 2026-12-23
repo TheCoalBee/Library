@@ -51,6 +51,10 @@
     width:175px;
     margin-bottom:15px;
 }
+.invalid {
+    border:1px solid #F96666;
+}
+
 #book-form button[type="submit"], #book-form button[type="button"] {
     font-size:16px;
     margin-top:15px;
@@ -137,3 +141,4 @@
 .read-btn {
     background-color:#829460;
 }
+
